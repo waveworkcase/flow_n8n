@@ -1,0 +1,128 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "7c6eb5f9-fc29-4978-9a5b-802854508e93",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -160,
+        0
+      ],
+      "id": "4cccd175-9905-4ba1-84dc-e7f652166265",
+      "name": "Webhook",
+      "webhookId": "7c6eb5f9-fc29-4978-9a5b-802854508e93"
+    },
+    {
+      "parameters": {
+        "url": "=https://api-data.line.me/v2/bot/message/{{$json[\"body\"][\"events\"][0][\"message\"][\"id\"]}}/content",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {qN0aowNYXTJ+oAPYTKKdALn+K9/F9LaaNdzeiVgdlIfDHCTUHTLFwu0Cv3XSgKO0pfZrV7mIe2wdA/XLOZieAJQJqOzHKHK1O4Fl5hzozHzN7E1y5aTzabGaJ0cAidfqbwPJfMTqaQmPAn1lhTjqxAdB04t89/1O/w1cDnyilFU=}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        80,
+        0
+      ],
+      "id": "08d8146f-97ef-44b3-91c2-3aa032036585",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        288,
+        0
+      ],
+      "id": "1033e26f-163b-4f7c-bd5b-8d15bdff8b7f",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/ocr",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"image_base64\": \"={{$json.data}}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        496,
+        0
+      ],
+      "id": "206537c3-a35f-408d-85eb-ad6e574d70f1",
+      "name": "HTTP Request1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b1ceba3e-3f2c-43d5-bb84-4cbb40099656",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a7af647f536372fa309a1c22cf9d3864899dc86edb5fc62aac1b0c83b361c7f6"
+  },
+  "id": "zJyM2XiDA1fdC1ri",
+  "tags": []
+}
