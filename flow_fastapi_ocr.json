@@ -25,7 +25,7 @@
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer {qN0aowNYXTJ+oAPYTKKdALn+K9/F9LaaNdzeiVgdlIfDHCTUHTLFwu0Cv3XSgKO0pfZrV7mIe2wdA/XLOZieAJQJqOzHKHK1O4Fl5hzozHzN7E1y5aTzabGaJ0cAidfqbwPJfMTqaQmPAn1lhTjqxAdB04t89/1O/w1cDnyilFU=}"
+              "value": "Bearer {}"
             }
           ]
         },
@@ -118,7 +118,7 @@
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "b1ceba3e-3f2c-43d5-bb84-4cbb40099656",
+  "versionId": "4a0e17c0-4cfd-4ece-8d5a-ba0da88fd40a",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "a7af647f536372fa309a1c22cf9d3864899dc86edb5fc62aac1b0c83b361c7f6"
